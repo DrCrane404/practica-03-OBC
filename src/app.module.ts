@@ -16,7 +16,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
       inject: [ConfigService],
       useFactory:(config:ConfigService) =>({
       type: 'mysql',
-      url: config.get<string>('DATABASE_URL'),
+      url: process.env.DATABASE_URL,
       autoLoadEntities: true,
       synchronize: true,
       ssl: {rejectUnauthorized:false}
